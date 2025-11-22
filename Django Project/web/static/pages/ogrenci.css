@@ -1,0 +1,87 @@
+/* Genel ayarlar */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #e0f7fa;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    color: #01579b;
+    margin: 20px 0;
+}
+
+h2 {
+    color: #0277bd;
+    margin: 20px;
+}
+
+
+/* Tablolar */
+
+table {
+    border-collapse: collapse;
+    width: 90%;
+    margin: 20px auto;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+table th {
+    background-color: #0288d1;
+    color: #fff;
+    text-align: left;
+    padding: 10px;
+}
+
+table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+table tr:nth-child(even) {
+    background-color: #f1f8e9;
+}
+
+table tr:hover {
+    background-color: #e3f2fd;
+}
+
+
+/* Tabloları çevreleyen konteyner */
+
+.table-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* Daha düzenli bir görünüm için ul ve ol listeleri */
+
+ul,
+ol {
+    padding-left: 20px;
+}
+
+
+/* Genel kutu modeli ve temizleme */
+
+html {
+    box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: inherit;
+}
+
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}

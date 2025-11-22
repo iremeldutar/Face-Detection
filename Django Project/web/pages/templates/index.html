@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="{% static 'pages/style.css' %}">
+    <script src="{% static 'pages/script.js' %}"></script>
+</head>
+<body>
+    <div id="animation-background"></div>
+    <div class="container">
+        <section class="login-container">
+            <h2>Öğrenci Girişi</h2>
+            <form method="post" class="login-form">
+                {% csrf_token %}
+                {{ ogrenci_form.as_p }}
+                <button type="submit" name="ogrenci_login">Öğrenci Giriş</button>
+            </form>
+        </section>
+
+        <section class="login-container">
+            <h2>Öğretmen Girişi</h2>
+            <form method="post" class="login-form">
+                {% csrf_token %}
+                {{ ogretmen_form.as_p }}
+                <button type="submit" name="ogretmen_login">Öğretmen Giriş</button>
+            </form>
+        </section>
+
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

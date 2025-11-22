@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'pages/ogretmen.css' %}">
+    <title>Öğretmen Paneli</title>
+</head>
+<body>
+    <header>
+        <h1>Hoş Geldiniz, {{ ogretmen.name }}</h1>
+    </header>
+
+    <section>
+        <h2>Verdiğiniz Dersler:</h2>
+        {% for ders in dersler %}
+            <div class="ders-bilgisi">
+                <h3>{{ ders.DersAdi }}</h3>
+                <p><strong>Kodu:</strong> {{ ders.DersKodu }}</p>
+                <p><strong>Gün:</strong> {{ ders.Gun }}</p>
+                <p><strong>Saat:</strong> {{ ders.BaslangicSaati }} - {{ ders.BitisSaati }}</p>
+                <p><strong>Sınıf:</strong> {{ ders.Sinif }}</p>
+            </div>
+
+            <h4>Bu Dersin Öğrencileri:</h4>
+            <table class="ogrenci-tablo">
+                <thead>
+                    <tr>
+                        <th>Ad</th>
+                        <th>Soyad</th>
+                        <th>Yoklama Durumu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ogrenci in ders.Ogrenci_Dersleri.all %}
+                    <tr>
+                        <td>{{ ogrenci.first_name }}</td>
+                        <td>{{ ogrenci.last_name }}</td>
+                        <td>
+                            <!-- Örneğin: Bu alan, öğrencinin toplam katıldığı yoklama sayısını gösterebilir -->
+                            {{ ogrenci.katilim_sayisi }}/{{ ogrenci.toplam_yoklama }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endfor %}
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Öğretmen Paneli</p>
+    </footer>
+</body>
+</html>

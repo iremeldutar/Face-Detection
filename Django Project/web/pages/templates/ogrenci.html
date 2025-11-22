@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'pages/ogrenci.css' %}">
+    <title>Öğrenci Paneli</title>
+</head>
+<body>
+    <h1>Hoş Geldiniz, {{ ogrenci.first_name }} {{ ogrenci.last_name }}</h1>
+
+    <h2>Öğrenci Dersleri:</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Ders Kodu</th>
+                <th>Ders Adı</th>
+                <th>Gün</th>
+                <th>Başlangıç Saati</th>
+                <th>Bitiş Saati</th>
+                <th>Sınıf</th>
+                <th>Yoklama</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ders in ders_programi %}
+            <tr>
+                <td>{{ ders.DersKodu }}</td>
+                <td>{{ ders.DersAdi }}</td>
+                <td>{{ ders.Gun }}</td>
+                <td>{{ ders.BaslangicSaati }}</td>
+                <td>{{ ders.BitisSaati }}</td>
+                <td>{{ ders.Sinif }}</td>
+                <td>
+                    <button class="yoklama-btn" data-ders-kodu="{{ ders.DersKodu }}">Yoklama Al</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        document.querySelectorAll('.yoklama-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const dersKodu = this.dataset.dersKodu;
+                
+                fetch(`/yoklama/${dersKodu}/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}',
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    alert(data.message);
+                })
+                .catch(error => {
+                    console.error('Hata:', error);
+                    alert('Yoklama sırasında bir hata oluştu.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Genel ayarlar */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+    color: #333;
+    font-size: 14px;
+    /* Yazı boyutunu küçülttük */
+}
+
+header h1 {
+    text-align: center;
+    color: #01579b;
+    margin-top: 20px;
+}
+
+section h2 {
+    color: #0277bd;
+    margin-left: 20px;
+}
+
+
+/* Ders bilgisi */
+
+.ders-bilgisi {
+    margin: 20px;
+    padding: 15px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Tablolar */
+
+table.ogrenci-tablo {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+    /* Tablo metin boyutunu küçülttük */
+}
+
+table.ogrenci-tablo th,
+table.ogrenci-tablo td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+table.ogrenci-tablo th {
+    background-color: #0288d1;
+    color: #ffffff;
+    text-align: left;
+}
+
+table.ogrenci-tablo tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table.ogrenci-tablo tr:hover {
+    background-color: #f1f1f1;
+}
